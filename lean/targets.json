@@ -24,6 +24,30 @@
           "value": "该猜想确定一条无限等差数列下标上各项的最小质因子，要求证明 47 整除相应整数，并排除所有更小的质因子。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound n >= 0 includes n = 0, which gives index 8. A prime divisor equal to 47 meets the lower bound and attains the desired minimum.",
+        "correspondence": {
+          "conclusion": "The least prime factor of the integer at index 220*n+8 equals 47 for every natural progression parameter n.",
+          "correspondence": "The target substitutes the same index into both exponent towers and characterizes the least factor as a prime divisor of value 47 with no prime divisor below it.",
+          "definitions": "NAME defines a(m) as the least prime factor of (2^(2^m)+1)*2^(2^(2^m))-1. OFFSET begins the sequence at zero.",
+          "hypotheses": "The progression parameter is any natural number, including zero. Powers have natural exponents, and the outer arithmetic and divisibility are over integers.",
+          "reviewer": "site-review-NrTX8leICscL3W_tzg2Bu0gYf5mREczS9N5wEcMPZ_E",
+          "scope": "The registration covers the entire 2026 Conjecture 2 for progression 220*n+8. The other FORMULA conjectures have their own progressions and coordinates.",
+          "source_statement": "Chai Wah Wu’s FORMULA Conjecture 2 in revision 54 asserts a(220*n+8) = 47 for every nonnegative integer n."
+        },
+        "dependencies": "The frozen target imports only Mathlib. NAME, OFFSET and FORMULA in OEIS revision 54 supply the definitions and source scope. The pinned TrureTuring theorem is used by the proposed solution.",
+        "domains": "The progression parameter, exponent towers and prime divisor candidates use natural numbers. Integer casts put divisibility in the same ring as the integer G(m).",
+        "evidence": {
+          "audit_sha256": "46fd52820c6394103452e0731985088a5aa9327b10d0e75c0d5681cf16962ef5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c4e5927cca8b4379caf3e1270195b278f58e493f540c880a35c27801da66ddd5"
+        },
+        "nonvacuity": "For natural m the integer G(m) is greater than one. The target requires 47 itself to be prime and to divide the value at every allowed index.",
+        "preparer": "site-publication-994ae30e4455ffbf3b41e4090b809680e5c9ce52",
+        "reviewer": "site-review-NrTX8leICscL3W_tzg2Bu0gYf5mREczS9N5wEcMPZ_E",
+        "source_sha256": "031ea30c7b696e79850853b176575c9e2361b807423cee18eba2dc80ee247d0b",
+        "target_digest": "32cf35be473a2c5ba88979e5e143d57ab3f700290f1c3306c56699427feb2432"
+      },
       "source": {
         "authors": [
           "Chai Wah Wu"
@@ -34,7 +58,7 @@
         "revision": "994ae30e4455ffbf3b41e4090b809680e5c9ce52",
         "sha256": "031ea30c7b696e79850853b176575c9e2361b807423cee18eba2dc80ee247d0b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "32cf35be473a2c5ba88979e5e143d57ab3f700290f1c3306c56699427feb2432"
     }
   }
