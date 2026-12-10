@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "OEIS starts the sequence at m = 0. The exponent towers are defined there and at m = 8, the first index used by the conjecture.",
+      "clause": "sequence-definition",
+      "conclusion": "The frozen source defines a(m) as the least prime divisor of exactly this integer. Both divisibility tests in the target refer to that same integer.",
+      "definitions": "The first factor is 2 to the power 2^m plus 1. The second is 2 to the power 2^(2^m). Their integer product is reduced by 1. Lean substitutes the same m into both towers.",
+      "dependencies": "The definition comes from OEIS A227244 NAME line 157 and OFFSET line 310 of the archived revision. Lean uses integer arithmetic and natural powers from Mathlib.",
+      "hypotheses": "The natural domain for m makes all exponent expressions natural. Substitution by 220*n+8 stays in the natural domain for every natural n.",
+      "nonvacuity": "Both factors before subtraction are at least two for every natural m, so the resulting integer exceeds one and has a least positive prime divisor.",
+      "quantifiers": "The sequence is defined for each natural m. The conjecture and the Lean target specialize that definition at m = 220*n+8 for every natural n.",
+      "scope_and_credit": "The sequence definition belongs to the OEIS entry credited to Arkadiusz Wesolowski. Chai Wah Wu posed the equality for the particular progression in FORMULA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the sequence index is 8, which is permitted by the OEIS offset of zero. Both the frozen assumptions and the Lean binder include that endpoint.",
+      "clause": "index-domain-and-arithmetic",
+      "conclusion": "The frozen assumptions specify the domains of the index and exponent towers. The conclusion on each integer G(220*n+8) uses the same arithmetic.",
+      "definitions": "The expressions indexed by n use m = 220*n+8 and natural exponents. The annotated integer base and divisibility give integer values for the outside arithmetic.",
+      "dependencies": "The source domain is the n >= 0 wording of FORMULA Conjecture 2, read with OFFSET 0,1. The formalization uses Mathlib’s ordinary natural numbers and integers.",
+      "hypotheses": "Every nonnegative integer n is permitted, including zero. The source imposes no auxiliary condition on n, and the target has no antecedent on n.",
+      "nonvacuity": "The domain contains zero and every successor. Each index yields a defined integer greater than one, so minimum prime factor is meaningful throughout.",
+      "quantifiers": "The Lean type binds every n : ℕ universally. The archived condition n >= 0 and the frozen assumptions give precisely the same range.",
+      "scope_and_credit": "The unqualified progression parameter is the condition on Chai Wah Wu’s 2026 Conjecture 2. The frozen source carries the same condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal target includes n = 0 and thus a(8). The lower bound allows q = 47, as required for the minimum to be attained.",
+      "clause": "least-prime-factor-equality",
+      "conclusion": "Primality of 47 and its divisibility put 47 among the prime factors. The bound 47 ≤ q for every prime divisor makes 47 the minimum, and the stated equality entails all three conditions.",
+      "definitions": "The least positive prime factor is the minimum among natural primes dividing G(220*n+8). Lean tests natural primality and uses the corresponding integer casts for divisibility.",
+      "dependencies": "The equality is FORMULA Conjecture 2 in revision 54 with the NAME sequence definition. The target uses Mathlib, with a separately recorded matching TrureTuring theorem for the proof.",
+      "hypotheses": "There is no hypothesis on n beyond its natural-number type. The lower-bound implication restricts q by natural primality and integer divisibility only.",
+      "nonvacuity": "The target explicitly requires the prime 47 to divide G(220*n+8), providing an attained value alongside the universal lower bound.",
+      "quantifiers": "The equality holds for every natural n. For each n the target quantifies over every natural q and applies its lower bound when q is prime and divides the integer.",
+      "scope_and_credit": "The equality is the complete Conjecture 2 posed by Chai Wah Wu on 10 July 2026. The separately cited TrureTuring theorem supplies the later formal proof for this progression.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c4e5927cca8b4379caf3e1270195b278f58e493f540c880a35c27801da66ddd5",
+  "repository": "lean4human/L4H-20261210-052113-82B2-WuA227244C2LeastPrimeFactor47",
+  "reviewer_operation": "site-review-NrTX8leICscL3W_tzg2Bu0gYf5mREczS9N5wEcMPZ_E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 54 supplies the sequence definition in NAME, the zero starting index in OFFSET, and the full universal equality in Chai Wah Wu’s FORMULA Conjecture 2. The frozen statement and assumptions retain the complete exponent towers, the progression and its endpoint. The Lean target uses exactly those data and requires primality, divisibility and minimality, which together are equivalent to the claimed least-prime-factor equality. The other numbered conjectures and the older two solved conjectures have their own coordinates in the same entry.",
+  "source_digest": "031ea30c7b696e79850853b176575c9e2361b807423cee18eba2dc80ee247d0b",
+  "target_id": "proposition"
+}

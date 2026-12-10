@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $m\\in\\mathbb{N}$, let $a(m)$ be the least prime factor of the integer\n\n$$\nG(m)=\\bigl(2^{2^m}+1\\bigr)2^{2^{2^m}}-1.\n$$",
+      "id": "sequence-definition",
+      "lean_fragment": "    (47 : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (220 * n + 8)) + 1) *\n      2 ^ (2 ^ (2 ^ (220 * n + 8))) - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ ranges over all nonnegative integers, including $0$. All exponents in $G(m)$ are natural numbers, and the value of $G(m)$ lies in $\\mathbb{Z}$.",
+      "id": "index-domain-and-arithmetic",
+      "lean_fragment": "  ∀ n : ℕ,\n    Nat.Prime 47 ∧\n    (47 : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (220 * n + 8)) + 1) *\n      2 ^ (2 ^ (2 ^ (220 * n + 8))) - 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $a(220n+8)=47$ for every $n\\in\\mathbb{N}$.",
+      "id": "least-prime-factor-equality",
+      "lean_fragment": "  ∀ n : ℕ,\n    Nat.Prime 47 ∧\n    (47 : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (220 * n + 8)) + 1) *\n      2 ^ (2 ^ (2 ^ (220 * n + 8))) - 1) ∧\n    ∀ q : ℕ, Nat.Prime q →\n      (q : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (220 * n + 8)) + 1) *\n        2 ^ (2 ^ (2 ^ (220 * n + 8))) - 1) → 47 ≤ q",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-994ae30e4455ffbf3b41e4090b809680e5c9ce52",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition expresses the equality by requiring primality of 47, integer divisibility by 47 and a lower bound of 47 for every prime divisor.",
+      "credit": "Arkadiusz Wesolowski is credited for the OEIS entry. Chai Wah Wu posed Conjecture 2 in FORMULA on 10 July 2026. The fixed TrureTuring declaration supplies the later Lean proof.",
+      "motivation": "The OEIS sequence records the least prime factor of a number defined by nested powers of two. The conjecture predicts its exact value along an infinite arithmetic progression.",
+      "statement": "For each $m\\in\\mathbb{N}$, let $a(m)$ be the least prime factor of the integer\n\n$$\nG(m)=\\bigl(2^{2^m}+1\\bigr)2^{2^{2^m}}-1.\n$$\n\nProve that $a(220n+8)=47$ for every $n\\in\\mathbb{N}$.",
+      "title": "Wu’s OEIS A227244 Conjecture 2 on the least prime factor"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题要求 47 为质数、47 整除相应整数，并要求每个质因子都至少为 47。",
+      "credit": "OEIS 条目的署名为 Arkadiusz Wesolowski。Chai Wah Wu 于 2026 年 7 月 10 日在 FORMULA 栏提出猜想 2，固定的 TrureTuring 声明给出后续 Lean 证明。",
+      "motivation": "该数列记录由嵌套二次幂定义的整数的最小质因子。猜想给出一条无限等差下标上的准确值。",
+      "statement": "对每个 $m\\in\\mathbb{N}$，令 $a(m)$ 为下列整数的最小质因子。\n\n$$\nG(m)=\\bigl(2^{2^m}+1\\bigr)2^{2^{2^m}}-1.\n$$\n\n证明对每个 $n\\in\\mathbb{N}$，均有 $a(220n+8)=47$。",
+      "title": "Chai Wah Wu 的 OEIS A227244 猜想 2（最小质因子为 47）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052113-82B2-WuA227244C2LeastPrimeFactor47",
+  "review_scope": {
+    "boundary_cases": "The bound n >= 0 includes n = 0, which gives index 8. A prime divisor equal to 47 meets the lower bound and attains the desired minimum.",
+    "correspondence": {
+      "conclusion": "The least prime factor of the integer at index 220*n+8 equals 47 for every natural progression parameter n.",
+      "correspondence": "The target substitutes the same index into both exponent towers and characterizes the least factor as a prime divisor of value 47 with no prime divisor below it.",
+      "definitions": "NAME defines a(m) as the least prime factor of (2^(2^m)+1)*2^(2^(2^m))-1. OFFSET begins the sequence at zero.",
+      "hypotheses": "The progression parameter is any natural number, including zero. Powers have natural exponents, and the outer arithmetic and divisibility are over integers.",
+      "reviewer": "site-review-NrTX8leICscL3W_tzg2Bu0gYf5mREczS9N5wEcMPZ_E",
+      "scope": "The registration covers the entire 2026 Conjecture 2 for progression 220*n+8. The other FORMULA conjectures have their own progressions and coordinates.",
+      "source_statement": "Chai Wah Wu’s FORMULA Conjecture 2 in revision 54 asserts a(220*n+8) = 47 for every nonnegative integer n."
+    },
+    "dependencies": "The frozen target imports only Mathlib. NAME, OFFSET and FORMULA in OEIS revision 54 supply the definitions and source scope. The pinned TrureTuring theorem is used by the proposed solution.",
+    "domains": "The progression parameter, exponent towers and prime divisor candidates use natural numbers. Integer casts put divisibility in the same ring as the integer G(m).",
+    "nonvacuity": "For natural m the integer G(m) is greater than one. The target requires 47 itself to be prime and to divide the value at every allowed index.",
+    "preparer": "site-publication-994ae30e4455ffbf3b41e4090b809680e5c9ce52",
+    "reviewer": "site-review-NrTX8leICscL3W_tzg2Bu0gYf5mREczS9N5wEcMPZ_E",
+    "source_sha256": "031ea30c7b696e79850853b176575c9e2361b807423cee18eba2dc80ee247d0b",
+    "target_digest": "32cf35be473a2c5ba88979e5e143d57ab3f700290f1c3306c56699427feb2432"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chai Wah Wu"
+    ],
+    "locator": "A227244, revision 54, FORMULA (%F), Conjecture 2 in Chai Wah Wu’s 10 July 2026 contribution. NAME (%N) defines a(m), and OFFSET (%O) gives 0,1.",
+    "path": "README.md",
+    "prior_credit": "Chai Wah Wu posed Conjecture 2 in OEIS A227244 on 10 July 2026. The cited TrureTuring theorem proves the complete equality on the progression 220n+8, including the lower bound of 47 for every prime divisor.",
+    "revision": "994ae30e4455ffbf3b41e4090b809680e5c9ce52",
+    "sha256": "031ea30c7b696e79850853b176575c9e2361b807423cee18eba2dc80ee247d0b"
+  },
+  "source_digest": "031ea30c7b696e79850853b176575c9e2361b807423cee18eba2dc80ee247d0b",
+  "sources": {
+    "README.md": {
+      "sha256": "031ea30c7b696e79850853b176575c9e2361b807423cee18eba2dc80ee247d0b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- OEIS A227244, revision 54, Conjecture 2.\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    Nat.Prime 47 ∧\n    (47 : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (220 * n + 8)) + 1) *\n      2 ^ (2 ^ (2 ^ (220 * n + 8))) - 1) ∧\n    ∀ q : ℕ, Nat.Prime q →\n      (q : ℤ) ∣ (((2 : ℤ) ^ (2 ^ (220 * n + 8)) + 1) *\n        2 ^ (2 ^ (2 ^ (220 * n + 8))) - 1) → 47 ≤ q\n",
+    "state": "preparing",
+    "target_digest": "32cf35be473a2c5ba88979e5e143d57ab3f700290f1c3306c56699427feb2432"
+  },
+  "target_id": "proposition"
+}
